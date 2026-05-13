@@ -110,8 +110,8 @@ export class NetworkStore {
     return useAtom(this.selectedNetworkStore);
   }
 
-  useSelectedNetwork() {
-    return this.useSelectedNetworkStore()[0];
+  useSelectedNetwork(): Network {
+    return this.useSelectedNetworkStore()[0] ?? this.allNetworks[0];
   }
 
   useSelectedNetworkIdStore({ reloadOnChange } = { reloadOnChange: false }): [Network["id"], (networkId: Network["id"]) => void] {

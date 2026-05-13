@@ -1,0 +1,7 @@
+services:
+  pi-akash-console-air:
+    image: cp0x/pi-akash-console-air:latest
+    container_name: pi-akash-console-air
+    ports:
+      - "3009:3000"
+    restart: unless-stopped
