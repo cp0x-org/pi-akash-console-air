@@ -14,7 +14,7 @@ export default function MyDocument(props: DocumentHeadTagsProps) {
         <DocumentHeadTags {...props} />
 
         {/* PWA */}
-        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="shortcut icon" href="/favicon.png" />
         <link rel="manifest" href="/manifest.json" crossOrigin="use-credentials" />
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color={customColors.dark} />
         <meta name="msapplication-TileColor" content={customColors.dark} />

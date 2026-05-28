@@ -26,6 +26,7 @@ import {
   SidebarCollapse,
   SidebarExpand,
   StatsUpSquare,
+  Telegram,
   Tools,
   X as TwitterX,
   Youtube
@@ -98,13 +99,13 @@ export const Sidebar: React.FunctionComponent<Props> = ({ isMobileOpen, handleDr
       },
       ...(wallet.isWalletConnected
         ? [
-            {
-              title: "App Settings",
-              icon: props => <Settings {...props} />,
-              url: UrlService.settings(),
-              activeRoutes: [UrlService.settings()]
-            } as ISidebarRoute
-          ]
+          {
+            title: "App Settings",
+            icon: props => <Settings {...props} />,
+            url: UrlService.settings(),
+            activeRoutes: [UrlService.settings()]
+          } as ISidebarRoute
+        ]
         : [])
     ];
 
@@ -127,38 +128,37 @@ export const Sidebar: React.FunctionComponent<Props> = ({ isMobileOpen, handleDr
         hasDivider: false,
         routes: [
           {
-            title: "Follow Akash",
+            title: "Follow cp0x",
             icon: props => <Heart {...props} />,
             hoveredRoutes: [
               {
                 hasDivider: false,
                 routes: [
                   {
-                    title: "Akash Github",
+                    title: "cp0x Github",
                     icon: props => <Github {...props} />,
-                    url: "https://github.com/akash-network/console",
+                    url: "https://github.com/cp0x-org/",
                     target: "_blank",
                     rel: "noreferrer noopener"
                   },
                   {
-                    title: "Akash on X",
+                    title: "cp0x on X",
                     icon: props => <TwitterX {...props} />,
-                    url: "https://twitter.com/akashnet",
+                    url: "https://x.com/cp0xdotcom",
                     target: "_blank",
                     rel: "noreferrer noopener"
                   },
-
                   {
-                    title: "Akash Youtube",
+                    title: "cp0x Youtube",
                     icon: props => <Youtube {...props} />,
-                    url: "https://youtube.com/@AkashNetwork?si=cd2P3ZlAa4gNQw0X&sub_confirmation=1",
+                    url: "https://www.youtube.com/@cp0xcrypto",
                     target: "_blank",
                     rel: "noreferrer noopener"
                   },
                   {
-                    title: "Akash Discord",
-                    icon: props => <Discord {...props} />,
-                    url: "https://discord.akash.network",
+                    title: "cp0x Telegram",
+                    icon: props => <Telegram {...props} />,
+                    url: "https://t.me/cp0xdotcom",
                     target: "_blank",
                     rel: "noreferrer noopener"
                   }
@@ -166,6 +166,32 @@ export const Sidebar: React.FunctionComponent<Props> = ({ isMobileOpen, handleDr
               }
             ]
           },
+          {
+            title: "cp0x Donat",
+            icon: props => <MoreHorizCircle {...props} />,
+            hoveredRoutes: [
+              {
+                hasDivider: false,
+                routes: [
+                  {
+                    customComponent: (
+                      <div className="text-muted-foreground px-4 py-2 text-xs space-y-2">
+                        <div>
+                          <div className="font-semibold text-foreground mb-0.5">ETH</div>
+                          <div className="break-all font-mono select-all">0x4c82cfF7398f3D43b36e41B10fF6F42b14DD9385</div>
+                        </div>
+                        <Separator />
+                        <div>
+                          <div className="font-semibold text-foreground mb-0.5">BTC</div>
+                          <div className="break-all font-mono select-all">3G38fhKSPVfEWQ3GdrfAYjz8VgPfd5LHBm</div>
+                        </div>
+                      </div>
+                    )
+                  }
+                ]
+              }
+            ]
+          } as ISidebarRoute,
           {
             title: "Resources",
             icon: props => <InfoCircle {...props} />,
@@ -218,49 +244,7 @@ export const Sidebar: React.FunctionComponent<Props> = ({ isMobileOpen, handleDr
                 ]
               }
             ]
-          },
-          {
-            title: "More Info",
-            icon: props => <MoreHorizCircle {...props} />,
-            hoveredRoutes: [
-              {
-                hasDivider: false,
-                routes: [
-                  ...(wallet.isWalletConnected
-                    ? [
-                        {
-                          customComponent: <NodeStatusBar />
-                        } as ISidebarRoute
-                      ]
-                    : []),
-                  {
-                    title: "Privacy Policy",
-                    url: UrlService.privacyPolicy()
-                  },
-                  {
-                    title: "Terms of Service",
-                    url: UrlService.termsOfService()
-                  },
-                  {
-                    title: "Contact",
-                    url: UrlService.contact()
-                  },
-                  {
-                    customComponent: (
-                      <div className="text-muted-foreground">
-                        <Separator className="my-1" />
-                        <div className="px-4 py-2 text-sm">Version {process.env.NEXT_PUBLIC_APP_VERSION}</div>
-
-                        <div className="px-4 py-2">
-                          <ModeToggle />
-                        </div>
-                      </div>
-                    )
-                  }
-                ]
-              }
-            ]
-          } as ISidebarRoute
+          }
         ]
       }
     ];

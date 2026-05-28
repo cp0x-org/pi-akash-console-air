@@ -1,0 +1,10 @@
+services:
+  deploy-web:
+    image: cp0x/pi-akash-console-air:v0.1.2
+    ports:
+      - "3009:3000"
+    env_file:
+      - ./apps/deploy-web/env/.env.local
+    environment:
+      NEXT_IGNORE_INCORRECT_LOCKFILE: "1"
+    restart: unless-stopped

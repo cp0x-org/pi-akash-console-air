@@ -60,6 +60,16 @@ For deeper guides:
 - [**Migrating from Akash Console**](./docs/migrating-from-akash-console.md) — Export Local Data → Import Local Data
 - [**Self-custody guide**](./docs/self-custody.md) — wallets, custom RPC, certificate management
 
+## Docker build and run
+
+```
+  docker build --build-arg NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID=<REOWN_PROJECT_ID> -t cp0x/pi-akash-console-air:v0.1.0 .
+```
+
+```
+docker compose up
+```
+
 ## Project Layout
 
 This is an npm-workspaces monorepo:

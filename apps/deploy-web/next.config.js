@@ -88,7 +88,8 @@ const nextConfig = {
       ...config.resolve.alias,
       "prettier/standalone": false,
       "prettier/plugins/yaml": false,
-      prettier: false
+      prettier: false,
+      "react-hook-form": path.dirname(require.resolve("react-hook-form/package.json"))
     };
 
     if (!options.isServer) {

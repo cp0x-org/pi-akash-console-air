@@ -68,7 +68,7 @@ function AppRoot(props: Props & { children: React.ReactNode }) {
           <CustomIntlProvider>
             <JotaiProvider store={store}>
               <QueryClientProvider client={queryClient}>
-                <ThemeProvider attribute="class" defaultTheme="system" storageKey="theme" enableSystem disableTransitionOnChange>
+                <ThemeProvider attribute="class" defaultTheme="dark" storageKey="theme" enableSystem disableTransitionOnChange>
                   <ColorModeProvider>
                     <CustomSnackbarProvider>
                       <TooltipProvider>

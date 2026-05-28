@@ -18,8 +18,8 @@ const productionUrl = (defaultValue: string) =>
   }, z.string().url().optional().default(defaultValue));
 
 export const browserEnvSchema = z.object({
-  NEXT_PUBLIC_DEFAULT_NETWORK_ID: networkId.optional().default("mainnet"),
-  NEXT_PUBLIC_APP_URL: productionUrl("http://localhost:3000"),
+  NEXT_PUBLIC_DEFAULT_NETWORK_ID: z.preprocess(val => (val === "" ? undefined : val), networkId.optional().default("mainnet")),
+  NEXT_PUBLIC_APP_URL: productionUrl("https://akash.cp0x.com"),
   NEXT_PUBLIC_API_BASE_URL: productionUrl("https://console-api.akash.network"),
   NEXT_PUBLIC_API_BASE_URL_SANDBOX: productionUrl("https://console-api-sandbox.akash.network"),
   NEXT_PUBLIC_API_BASE_URL_TESTNET: productionUrl("https://console-api-testnet.akash.network"),
@@ -33,11 +33,14 @@ export const browserEnvSchema = z.object({
   NEXT_PUBLIC_BASE_TEMPLATES_URL: productionUrl("https://akash-templates.pages.dev")
 });
 
+const blankable = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess(val => (typeof val === "string" && val.trim() === "" ? undefined : val), schema);
+
 export const serverEnvSchema = browserEnvSchema.extend({
-  MAINTENANCE_MODE: coercedBoolean().optional().default("false"),
+  MAINTENANCE_MODE: blankable(coercedBoolean().optional().default("false")),
   NODE_ENV: z.enum(["development", "production", "test"]).optional().default("development"),
-  DEFAULT_REST_API_NODE_URL_MAINNET: z.string().url().optional(),
-  DEFAULT_RPC_NODE_URL_MAINNET: z.string().url().optional()
+  DEFAULT_REST_API_NODE_URL_MAINNET: blankable(z.string().url().optional()),
+  DEFAULT_RPC_NODE_URL_MAINNET: blankable(z.string().url().optional())
 });
 
 export type BrowserEnvConfig = z.infer<typeof browserEnvSchema>;
