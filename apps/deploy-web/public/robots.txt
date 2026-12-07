@@ -1,6 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Disallow: /maintenance
+Disallow: /templates/
 
 # Prevent google from crawling urls found in the NextJS json (https://github.com/vercel/next.js/discussions/37833)
 Disallow: /graph/%5Bsnapshot%5D
@@ -13,3 +14,5 @@ Disallow: /cosmos.*.v1beta1.*
 Disallow: /cosmos.crypto.*.PubKey
 Disallow: /ibc.*.*.v1.*
 Disallow: /api/*
+
+Sitemap: https://akash.cp0x.com/sitemap.xml
