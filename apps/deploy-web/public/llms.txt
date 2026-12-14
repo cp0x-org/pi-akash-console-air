@@ -1,0 +1,11 @@
+# Permissionless Akash Console Interface by cp0x
+
+> Open-source, self-custody wallet UI for deploying workloads on the Akash Network, hosted by cp0x with no geo-restrictions.
+
+## Links
+
+- [Live interface](https://akash.cp0x.com/)
+- [Permissionless Interfaces catalog](https://pi.cp0x.com/)
+- [DeFi Restrictions Monitor](https://restricted.cp0x.com/)
+- [Source code](https://github.com/cp0x-org/pi-akash-console-air)
+- [cp0x](https://cp0x.com/)
